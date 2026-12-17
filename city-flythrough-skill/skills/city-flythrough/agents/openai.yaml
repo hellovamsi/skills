@@ -1,0 +1,4 @@
+interface:
+  display_name: "City Fly-Through"
+  short_description: "Make flexible 3D city films with original music"
+  default_prompt: "Use $city-flythrough to make a landscape film around 90 seconds and a vertical cut around 30 seconds of Lisbon, Portugal, with a locally inspired original score."
