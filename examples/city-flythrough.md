@@ -11,13 +11,13 @@ Each cut can run up to 10 seconds shorter or longer than its target. Request eit
 
 ## Install
 
-From the repository root, run
+From the project where you want the skill, run
 
 ```sh
-npx skills add . --skill city-flythrough
+npx skills add hellovamsi/skills --skill city-flythrough
 ```
 
-For a remote installation, replace `.` with the GitHub repository URL. To inspect the skill before installation, run `npx skills add . --list`.
+For a quick check, try the [fictional harbor starter](../skills/city-flythrough/references/starter.md).
 
 ## Try it
 
@@ -27,6 +27,6 @@ For a remote installation, replace `.` with the GitHub repository URL. To inspec
 
 The agent researches and authors each city, camera path and score. The included scripts handle coordinate projection, beat timing, frame capture, encoding and verification. Allow time for modeling and about 4,500 rendered frames at the default lengths.
 
-Use an agent with access to map and photo references, local files and a terminal. Rendering uses Node.js 22+, Three.js, Playwright, a WebGL-capable Chromium browser, FFmpeg and ffprobe. See the [skill](skills/city-flythrough/SKILL.md) and [export guide](skills/city-flythrough/references/export.md) for details.
+Use an agent with access to map and photo references, local files and a terminal. Rendering uses Node.js 22+, Three.js, Playwright, a WebGL-capable Chromium browser, FFmpeg and ffprobe. See the [skill](../skills/city-flythrough/SKILL.md) and [export guide](../skills/city-flythrough/references/export.md) for details.
 
-Run `node --test tests/flight.test.cjs` to check the duration ranges, shot timing, beat clock and compass calculations.
+From the repository root, run `node --test tests/flight.test.cjs` to check the duration ranges, shot timing, beat clock and compass calculations.

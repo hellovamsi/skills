@@ -1,0 +1,4 @@
+interface:
+  display_name: "Just Talk"
+  short_description: "Capture career stories and practice interviews"
+  default_prompt: "Use $just-talk to help me recall a difficult decision at work and file the story after I confirm the project."

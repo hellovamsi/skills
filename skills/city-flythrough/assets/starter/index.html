@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor flight · camera and sound check</title>
+<style>
+  body { margin: 0; background: #19344a; color: white; font: 16px system-ui; }
+  canvas { display: block; }
+  footer { position: fixed; bottom: 1rem; left: 5%; width: 90%; }
+  section { display: flex; padding: .6rem; background: #0c253ceb; border-radius: .6rem; gap: .6rem; }
+  input { flex: 1; min-width: 2rem; }
+  button { border: none; background: none; color: inherit; font: inherit; cursor: pointer; }
+</style>
+<footer hidden>
+  <section>
+    <button id="play">Play</button>
+    <input type="range" min="0" step="0.01" value="0" aria-label="Flight time">
+    <button id="sound">Unmute</button>
+  </section>
+</footer>
+<script src="player.js"></script>
+</html>

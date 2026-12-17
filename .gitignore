@@ -1,5 +1,8 @@
-# FreeFileSync database files
-just-talk-skill/.sync.ffs_db
+# Local data and build products
+career-stories/
+node_modules/
+.sync.ffs_db
+__pycache__/
 
 # macOS
 .DS_Store

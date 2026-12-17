@@ -1,6 +1,14 @@
 ---
 name: city-flythrough
-description: Create a stylized Three.js drone flight through a real city from maps and photos, with a 360° skyline panorama and original local music. Use for animated city tours, landmark fly-throughs, or Berlin-style landscape (90 ± 10 seconds) and vertical (30 ± 10 seconds) films.
+description: >-
+  Create a stylized 3D drone flight through a real city using Three.js,
+  maps, photos and an original score. Use for animated city tours, landmark
+  fly-throughs, aerial skyline panoramas and vertical travel reels.
+license: MIT
+compatibility: Requires map and photo references, Node.js 22+, Three.js, Playwright, WebGL Chromium, FFmpeg and ffprobe.
+metadata:
+  author: hellovamsi
+  version: "1.0.0"
 ---
 
 # City Fly-Through
@@ -13,6 +21,12 @@ Choose each duration independently to suit the route and musical phrasing. Use t
 | --- | --- | --- | --- |
 | Landscape · 90 s (80–100 s) | 1600 × 900, 30 fps | 44.1 kHz AAC | Full 360° turn from the summit |
 | Vertical · 30 s (20–40 s) | 1080 × 1920, 60 fps | 48 kHz AAC | Continuous climb into a slower skyline reveal |
+
+For a single cut, apply only its steps and deliverables throughout. If a duration falls outside the supported range, explain the limit and agree on a length before rendering.
+
+## Check the environment
+
+Verify access to map and photo references, local files, a terminal, Node.js 22+, Three.js, Playwright, WebGL Chromium, FFmpeg and ffprobe. Use the [offline starter](references/starter.md) to check the camera, frame capture and stereo audio in a new project. Replace its fictional scene and score for the requested city. Preserve existing project code.
 
 ## 1. Research and build the city first
 
@@ -41,4 +55,4 @@ Keep **one identifiable beat throughout each cut**, including style changes. Pre
 Follow [the export guide](references/export.md) for the offline player, score files, preview and [renderer](scripts/render.cjs). Work inside a new city project or the requested project, keeping previous cuts intact.
 
 - Inspect the rendered cuts at normal speed and the portrait framing at phone size. Check cut boundaries, transitions, summit clearance and every panorama sector. Listen for beat resets, clipping, abrupt tails and drift. Fix problems and recheck the affected export.
-- Deliver both labeled MP4 links first. Include the offline player, editable source, JSON scores, regeneration commands and source notes. Report checks, approximations and any missing deliverables. Keep rendered media local and out of source control. Publish only if asked.
+- Lead with links to the requested MP4s. Include the offline player, editable source, JSON scores, regeneration commands and source notes. Report checks, approximations and any missing deliverables. Keep rendered media local and out of source control. Publish only if asked.
