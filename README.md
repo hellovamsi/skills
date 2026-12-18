@@ -12,13 +12,24 @@
 npx skills add hellovamsi/skills --skill city-flythrough
 ```
 
-The agent researches the route, builds the city in Three.js and composes a score. Ask for a landscape film (80–100 seconds), a vertical reel (20–40 seconds) or both. You get MP4s, an offline player, editable source, scores and research notes. The defaults take 4,500 frames to render.
+**Local is the default.** Supply map, photo and music references or a validated city pack. The agent builds the city in Three.js and composes an original score. [Choose a mode](skills/city-flythrough/references/permissions.md) per project.
+
+| Mode | Access |
+| --- | --- |
+| Private | Source and notes only. No execution. |
+| Local | Offline production with preinstalled tools. |
+| Assisted | Optional read-only lookups at approved providers. |
+| Full | Optional read-only public web research. |
+
+Both research modes require explicit approval for each session and an isolated research tool supplied by the host. Without it, use local references. No mode automatically installs dependencies or publishes files.
+
+Ask for a landscape film (80–100 seconds), a vertical reel (20–40 seconds) or both. You get MP4s, an offline player, editable source, scores and research notes. The defaults take 4,500 frames to render.
 
 - “Fly through Lisbon from the Tagus. Make an 86-second landscape film and a 35-second vertical cut.”
 - “Make a 30-second vertical Kyoto reel. Finish above the city at night.”
 - “Create a wide film of San Francisco. Start at the waterfront and end with a full turn from Twin Peaks.”
 
-You need map and photo access, a terminal, Node.js 22+, Three.js, Playwright, WebGL-capable Chromium, FFmpeg and ffprobe. [See the render workflow](examples/city-flythrough.md).
+Rendering requires a [separate pinned toolchain](skills/city-flythrough/references/export.md#provisioning-outside-the-skill), Node.js 22+, WebGL-capable Chromium, FFmpeg and ffprobe. [See the render workflow](examples/city-flythrough.md).
 
 ## Just Talk
 
@@ -55,6 +66,6 @@ Run `npx skills add hellovamsi/skills --list` to preview the collection. [Setup 
 
 ## Contributing
 
-Run `node --test tests/*.test.cjs`, `python3 tests/links.py` and `sh tests/install.sh` from the repository root. The install check compares both skills against their installed copies for Codex and Claude Code in a temporary project. [GitHub Actions](.github/workflows/skills.yml) also runs the Agent Skills reference validator.
+Run `node --test tests/*.test.cjs`, `python3 tests/links.py` and `sh tests/install.sh` from the repository root. With the renderer provisioned, run `node --test tests/browser.cjs` to check network isolation and bundle restrictions. The install check compares both skills against their installed copies for Codex and Claude Code in a temporary project. [GitHub Actions](.github/workflows/skills.yml) also runs the Agent Skills reference validator.
 
 [MIT license](LICENSE)

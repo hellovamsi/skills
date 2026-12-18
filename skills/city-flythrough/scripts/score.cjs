@@ -1,8 +1,8 @@
 // One pulse and a four-note motif for checking the audio and camera timeline.
 const fs = require('node:fs');
-const { cutPlan, beatClock } = require('./scripts/flight.cjs');
+const { cutPlan, beatClock } = require('./flight.cjs');
 
-function score(plan) {
+function demo(plan) {
   const tempo = [[0, 96], [plan.seconds, 96]];
   const clock = beatClock(tempo);
   const events = [];
@@ -15,6 +15,36 @@ function score(plan) {
     });
   }
   return { tempo, events };
+}
+
+// Only numeric arrangement data reaches the trusted synthesizer.
+function score(plan, cut) {
+  const name = cut + '-notes.json';
+  if (!fs.lstatSync(name,{throwIfNoEntry:false})) {
+    if (process.argv[4] !== '--demo') throw Error('Supply ' + name + ' or select --demo');
+    return demo(plan);
+  }
+  const {read} = require('./permissions.cjs');
+  const fail = () => { throw Error('Invalid note data'); };
+  let input;
+  try { input = JSON.parse(read(name,1024**2)); } catch { fail(); }
+  if (!input || !Array.isArray(input.tempo) || !Array.isArray(input.events) ||
+      input.tempo.length > 64 || input.events.length < 1 || input.events.length > 12000 ||
+      Object.keys(input).length !== 2) fail();
+  const clock = beatClock(input.tempo);
+  if (clock.duration !== plan.seconds || input.tempo.some(([,bpm]) => bpm < 40 || bpm > 240)) fail();
+  let length = 0;
+  const events = input.events.map(n => {
+    if (!n || Object.keys(n).length !== 5) fail();
+    const {start,seconds,hz,gain,pan} = n;
+    if (![start,seconds,hz,gain,pan].every(Number.isFinite) || start < 0 ||
+        seconds <= 0 || start + seconds > plan.seconds + 1e-8 ||
+        hz < 20 || hz > 20000 || gain < 0 || gain > 1 || Math.abs(pan)>1) fail();
+    length += seconds;
+    if (length > 32*plan.seconds) fail();
+    return {start,seconds,hz,gain,pan};
+  });
+  return {tempo:input.tempo,events};
 }
 
 function synthesize(plan, music) {
@@ -32,6 +62,7 @@ function synthesize(plan, music) {
   data.writeUInt16LE(16, 34);
   data.write('data', 36);
   data.writeUInt32LE(samples * 4, 40);
+  const mix = new Float32Array(samples*2);
   for (const note of music.events) {
     const first = Math.round(note.start * plan.rate);
     const count = Math.min(samples - first, Math.round(note.seconds * plan.rate));
@@ -39,18 +70,22 @@ function synthesize(plan, music) {
       const t = i / plan.rate;
       const envelope = Math.min(1, t * 120, (count - i) / plan.rate * 40) * Math.exp(-5 * t);
       const value = 32767 * note.gain * envelope * Math.sin(2 * Math.PI * note.hz * t);
-      const offset = 44 + 4 * (first + i);
-      data.writeInt16LE(Math.round(value * (1 - note.pan)), offset);
-      data.writeInt16LE(Math.round(value * (1 + note.pan)), offset + 2);
+      const offset = 2 * (first + i);
+      mix[offset] += value * (1 - note.pan);
+      mix[offset+1] += value * (1 + note.pan);
     }
   }
+  let peak = 30000;
+  for (const sample of mix) peak = Math.max(peak,Math.abs(sample));
+  for (let i=0; i<mix.length; i++) data.writeInt16LE(Math.round(mix[i]*30000/peak),44+i*2);
   return data;
 }
 
 if (require.main === module) {
+  require('./permissions.cjs').gate('score');
   const [cut, seconds] = process.argv.slice(2);
   const plan = cutPlan(cut, seconds === undefined ? undefined : Number(seconds));
-  const music = score(plan);
+  const music = score(plan,cut);
   const wav = synthesize(plan, music);
   const json = cut + '.json';
   if (fs.existsSync(cut + '.wav') || fs.existsSync(json)) throw Error('Choose a fresh output directory');

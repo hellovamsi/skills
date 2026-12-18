@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "landmarks": [
+    {"lat": 52.52, "lon": 13.405, "height": 42, "kind": "tower", "roof": "spire", "color": 11561920, "source": 1}
+  ],
+  "music": {"bpm": 96, "voices": ["plucked", "bass", "drums"], "source": 2}
+}

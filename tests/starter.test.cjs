@@ -11,8 +11,7 @@ for (const [cut, seconds, rate] of [['wide', 80, 44100], ['vertical', 20.25, 480
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'flight-'));
     t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
     fs.cpSync(path.join(root, 'assets/starter'), cwd, { recursive: true });
-    fs.cpSync(path.join(root, 'scripts'), path.join(cwd, 'scripts'), { recursive: true });
-    const run = () => execFileSync(process.execPath, ['score.cjs', cut, seconds], { cwd, stdio: 'pipe' });
+    const run = () => execFileSync(process.execPath, [path.join(root,'scripts/score.cjs'), cut, seconds, '--demo'], { cwd, stdio: 'pipe' });
     run();
     const wav = path.join(cwd, cut + '.wav');
     const data = fs.readFileSync(wav);
